@@ -110,7 +110,8 @@ document.addEventListener('click', (e) => {
 function startReveal() {
   let came = false;
   try {
-    came = sessionStorage.getItem(TRANSITION_KEY) === '1';
+    const nav = performance.getEntriesByType('navigation')[0];
+    came = sessionStorage.getItem(TRANSITION_KEY) === '1' || (nav && nav.type === 'back_forward'); /* 뒤로/앞으로 가기로 들어와도 같은 효과 */
     sessionStorage.removeItem(TRANSITION_KEY); /* 새로고침하면 다시 걷히지 않게 */
   } catch (e) {
     came = false;
@@ -122,12 +123,19 @@ function startReveal() {
   ]).then(() => requestAnimationFrame(revealPage));
 }
 
-/* 뒤로 가기로 돌아왔을 때(캐시된 화면)는 덮여 있지 않은 상태로 되돌림 */
+/* 뒤로/앞으로 가기로 돌아왔을 때(캐시된 화면, 페이지를 새로 읽지 않음)도 연두색으로 덮인 상태에서 시작해 걷히며 나타남 */
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) {
     transitioning = false;
     resetOffset();
-    document.documentElement.classList.remove('is-transition-in');
+    /*
+      먼저 덮은 채로 두고, 몇 프레임 뒤에 걷기 시작함.
+      캐시에서 돌아온 직후 GSAP 의 시계가 멈춰 있던 시간만큼 한꺼번에 건너뛰어서(smooth-scroll.js 의 lagSmoothing(0)),
+      바로 걷기 시작하면 애니메이션이 눈 깜짝할 새 끝나 버림
+    */
+    stroke.offset = 0;
+    applyOffset();
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(revealPage)));
   }
 });
 
