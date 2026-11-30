@@ -281,6 +281,17 @@ initForm();
 if (!IS_MOBILE) initFooterRepel(); /* 마우스에 반응하는 종이 흔들림은 모바일에서 쓰지 않음 */
 if (IS_MOBILE) {
   initMobileFooterStickers('.ct-footer__sticker', () => scale);
+  /* 뒤에 깔린 종이 두 장(검은 종이, 크림색 종이)도 마우스를 가져다 대면 각자 따로 살랑 흔들림. 눈에 보이는 부분 가운데를 기준으로 마우스가 있는 쪽만 반응 */
+  initMobileSway({
+    frame: stage,
+    items: [...stage.querySelectorAll('.ct-mpaper')],
+    getScale: () => scale,
+    pivotY: 1250,
+    baseY: 700,
+    radius: 600,
+    rotate: 1.4,
+    each: (paper) => (paper.classList.contains('ct-mpaper-black') ? { x: 150, y: 500, radius: 380 } : { x: 200, y: 950, radius: 480 }),
+  });
   /* 마우스를 가져다 대면 푸터 종이가 살랑 흔들림 (PC 푸터와 같은 효과) */
   const footer = document.getElementById('footer');
   initMobileSway({ frame: footer, items: [footer.querySelector('.ct-footer__shape-left')], getScale: () => scale, pivotY: 602, baseY: 382, radius: 450, rotate: 1.2 });

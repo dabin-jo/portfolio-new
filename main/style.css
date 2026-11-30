@@ -1457,3 +1457,20 @@ a {
   position: absolute;
   inset: -14px;
 }
+
+/*
+  About Me·푸터 영역(.after-stage)은 크기가 커서(4577px) 위로 끌어올려진 채 Project 화면 위까지 투명하게 덮음.
+  그대로 두면 이 상자가 클릭을 가로채서 Project 그림이 눌리지 않으므로, 상자 자체는 마우스를 받지 않게 하고
+  글씨(드래그 선택)·테이프/스티커·푸터 링크처럼 마우스가 필요한 곳만 다시 받게 함
+*/
+.after-stage {
+  pointer-events: none;
+}
+
+.about-head,
+.about-table,
+.about-tape,
+.site-footer__menu,
+.site-footer__brand-box {
+  pointer-events: auto;
+}

@@ -778,9 +778,9 @@ html.is-mobile .header {
   max-width: none;
 }
 
-/* 종이 질감: 화면 전체에 고정으로 덮음 (--ms 는 mobile.js 가 정한 화면 배율) */
+/* 종이 질감: 화면에 고정하지 않고 페이지 전체(#mobile)에 깔려서, PC 처럼 스크롤하면 내용과 같이 움직임 (--ms 는 mobile.js 가 정한 화면 배율) */
 .m-tex {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 60;
   opacity: .35;
