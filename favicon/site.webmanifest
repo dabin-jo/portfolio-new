@@ -1,0 +1,25 @@
+{
+  "name": "조다빈 포트폴리오",
+  "short_name": "조다빈 포트폴리오",
+  "icons": [
+    {
+      "src": "/favicon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#e5ff7f",
+  "background_color": "#e5ff7f",
+  "display": "standalone"
+}
