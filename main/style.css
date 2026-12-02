@@ -1474,3 +1474,14 @@ a {
 .site-footer__brand-box {
   pointer-events: auto;
 }
+
+/*
+  증명사진 자리(회색 박스와 거기에 붙은 테이프 두 개): 사진을 넣기 전까지 안 보이게 숨겨 둠
+  사진을 넣을 때는 아래 규칙 블록만 지우면 다시 보임 (마크업과 테이프 떼기 코드는 그대로 있음)
+*/
+.about-photo,
+.about-tape-top,
+.about-tape-bottom {
+  visibility: hidden;
+  pointer-events: none;
+}
